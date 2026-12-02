@@ -1,0 +1,38 @@
+{
+  "kit": "uradori",
+  "version": "0.1.0",
+  "harness": "agy-compare",
+  "title": "Antigravity Orchestrator vs Neon単体 実測",
+  "measured_at": "2026-12-02T10:57:32+09:00",
+  "source": "live",
+  "source_note": "Mac の Antigravity CLI (agy 1.5.21) で実測。モデル: Orchestrator=gemini-pro-orchestrator-neon / Neon単体=gemini-4-neon-high。usage の input_tokens を入力合計、cache_read_tokens をそのキャッシュ読取分として集計。",
+  "task": "計算モジュール＋テスト作成（同一指示を各条件1回）",
+  "conditions": [
+    {
+      "name": "Orchestrator (Neon)",
+      "metrics": {
+        "total_input_tokens": 39617,
+        "cache_read_input_tokens": 55600,
+        "uncached_input_tokens": 0,
+        "uncached_ratio_pct": 0.0,
+        "output_tokens": 3559,
+        "duration_sec": 58.2
+      }
+    },
+    {
+      "name": "Neon単体",
+      "metrics": {
+        "total_input_tokens": 16660,
+        "cache_read_input_tokens": 24521,
+        "uncached_input_tokens": 0,
+        "uncached_ratio_pct": 0.0,
+        "output_tokens": 2351,
+        "duration_sec": 34.1
+      }
+    }
+  ],
+  "conclusion": [
+    "入力トークン合計は Orchestrator 39,617 に対し Neon単体 16,660 で、約 2.38 倍だった。",
+    "無キャッシュ割合は Orchestrator 0.0% vs Neon単体 0.0%。"
+  ]
+}

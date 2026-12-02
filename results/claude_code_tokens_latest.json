@@ -1,0 +1,39 @@
+{
+  "kit": "uradori",
+  "version": "0.1.0",
+  "harness": "claude-code-tokens",
+  "title": "Claude Code 起動条件別の入力トークン実測",
+  "measured_at": "2026-12-01T21:46:03+09:00",
+  "source": "live",
+  "source_note": "このマシンで Claude Code CLI を実際に実行して取得",
+  "task": "1たす1の答えを、数字だけで返してください。",
+  "conditions": [
+    {
+      "name": "既定起動",
+      "metrics": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 21073,
+        "cache_read_input_tokens": 9064,
+        "total_input_tokens": 30139,
+        "output_tokens": 35,
+        "total_cost_usd": 0.1711048,
+        "duration_sec": 8.8
+      }
+    },
+    {
+      "name": "--tools \"\"（ツールなし）",
+      "metrics": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 5817,
+        "cache_read_input_tokens": 7158,
+        "total_input_tokens": 12977,
+        "output_tokens": 3,
+        "total_cost_usd": 0.0480356,
+        "duration_sec": 21.3
+      }
+    }
+  ],
+  "conclusion": [
+    "入力トークン合計は既定 30,139 に対し --tools \"\" は 12,977。ツール定義を外すと約 2.32 倍ぶんの入力が減った。"
+  ]
+}

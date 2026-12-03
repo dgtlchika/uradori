@@ -26,6 +26,7 @@ AIツールについて語られる「主張」（トークンを食う／キャ
 | ハーネス | 実測日 | 結果 |
 |---|---|---|
 | `claude-code-tokens` | 2026-12-01 | 入力トークン合計は既定起動 **30,523** に対し `--tools ""` は **12,977**。ツール定義を外すと約 **2.35 倍**ぶんの入力が減った（`results/claude_code_tokens_20261201.json`） |
+| `claude-code-tokens` | 2026-12-03 | 4条件で実測。既定起動 **30,776**（前回比 +0.8%、ほぼ再現）、`--tools ""` **13,133**、CLAUDE.md あり（約1,000字）**31,816**（既定比 +1,040）、MCPサーバー1個のみ接続 **28,384**（既定比 −2,392）（`results/claude_code_tokens_20261203.json`、前回比較は `results/claude_code_tokens_20261203_diff.json`） |
 | `agy-compare` | 2026-12-02 | Orchestrator (Neon) vs Neon単体 の実測を `results/agy_compare_latest.json` に収録（Mac 側ランナー経由の live 実測） |
 
 ## 使い方

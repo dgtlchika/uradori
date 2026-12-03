@@ -1,0 +1,90 @@
+{
+  "kit": "uradori",
+  "version": "0.2.0",
+  "harness": "claude-code-tokens",
+  "title": "Claude Code 起動条件別の入力トークン実測 — 前回との比較",
+  "measured_at": "2026-12-03T18:02:27+09:00",
+  "source": "live",
+  "source_note": "比較: 前回 2026-12-01 の測定と今回 2026-12-03 の測定（いずれも同梱・保存済みの実測JSON同士）",
+  "task": "1たす1の答えを、数字だけで返してください。",
+  "conditions": [
+    {
+      "name": "既定起動（前回 2026-12-01）",
+      "metrics": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 21457,
+        "cache_read_input_tokens": 9064,
+        "total_input_tokens": 30523,
+        "output_tokens": 3,
+        "total_cost_usd": 0.1735368,
+        "duration_sec": 23.8
+      }
+    },
+    {
+      "name": "既定起動（今回 2026-12-03）",
+      "metrics": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 21330,
+        "cache_read_input_tokens": 9444,
+        "total_input_tokens": 30776,
+        "output_tokens": 3,
+        "total_cost_usd": 0.1725968,
+        "duration_sec": 22.1
+      }
+    },
+    {
+      "name": "--tools \"\"（ツールなし）（前回 2026-12-01）",
+      "metrics": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 5817,
+        "cache_read_input_tokens": 7158,
+        "total_input_tokens": 12977,
+        "output_tokens": 3,
+        "total_cost_usd": 0.0480356,
+        "duration_sec": 20.9
+      }
+    },
+    {
+      "name": "--tools \"\"（ツールなし）（今回 2026-12-03）",
+      "metrics": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 13131,
+        "cache_read_input_tokens": 0,
+        "total_input_tokens": 13133,
+        "output_tokens": 3,
+        "total_cost_usd": 0.105116,
+        "duration_sec": 43.3
+      }
+    },
+    {
+      "name": "CLAUDE.md あり（約1,000字）（今回 2026-12-03）",
+      "metrics": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 22370,
+        "cache_read_input_tokens": 9444,
+        "total_input_tokens": 31816,
+        "output_tokens": 3,
+        "total_cost_usd": 0.18091680000000002,
+        "duration_sec": 32.4
+      }
+    },
+    {
+      "name": "MCPサーバー 1個のみ接続（claude mcp serve）（今回 2026-12-03）",
+      "metrics": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 18938,
+        "cache_read_input_tokens": 9444,
+        "total_input_tokens": 28384,
+        "output_tokens": 3,
+        "total_cost_usd": 0.1534608,
+        "duration_sec": 2.0
+      }
+    }
+  ],
+  "conclusion": [
+    "既定起動: 入力トークン合計 30,523 → 30,776（+253）（+0.8%）。",
+    "--tools \"\"（ツールなし）: 入力トークン合計 12,977 → 13,133（+156）（+1.2%）。",
+    "CLAUDE.md あり（約1,000字）: 今回から追加された条件（入力トークン合計 31,816）。",
+    "MCPサーバー 1個のみ接続（claude mcp serve）: 今回から追加された条件（入力トークン合計 28,384）。"
+  ]
+}

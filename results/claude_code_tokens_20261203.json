@@ -1,0 +1,65 @@
+{
+  "kit": "uradori",
+  "version": "0.2.0",
+  "harness": "claude-code-tokens",
+  "title": "Claude Code 起動条件別の入力トークン実測",
+  "measured_at": "2026-12-03T18:02:27+09:00",
+  "source": "live",
+  "source_note": "このマシンで Claude Code CLI を実際に実行して取得",
+  "task": "1たす1の答えを、数字だけで返してください。",
+  "conditions": [
+    {
+      "name": "既定起動",
+      "metrics": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 21330,
+        "cache_read_input_tokens": 9444,
+        "total_input_tokens": 30776,
+        "output_tokens": 3,
+        "total_cost_usd": 0.1725968,
+        "duration_sec": 22.1
+      }
+    },
+    {
+      "name": "--tools \"\"（ツールなし）",
+      "metrics": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 13131,
+        "cache_read_input_tokens": 0,
+        "total_input_tokens": 13133,
+        "output_tokens": 3,
+        "total_cost_usd": 0.105116,
+        "duration_sec": 43.3
+      }
+    },
+    {
+      "name": "CLAUDE.md あり（約1,000字）",
+      "metrics": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 22370,
+        "cache_read_input_tokens": 9444,
+        "total_input_tokens": 31816,
+        "output_tokens": 3,
+        "total_cost_usd": 0.18091680000000002,
+        "duration_sec": 32.4
+      }
+    },
+    {
+      "name": "MCPサーバー 1個のみ接続（claude mcp serve）",
+      "metrics": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 18938,
+        "cache_read_input_tokens": 9444,
+        "total_input_tokens": 28384,
+        "output_tokens": 3,
+        "total_cost_usd": 0.1534608,
+        "duration_sec": 2.0
+      }
+    }
+  ],
+  "conclusion": [
+    "入力トークン合計は既定 30,776 に対し --tools \"\" は 13,133。ツール定義を外すと約 2.34 倍ぶんの入力が減った。",
+    "CLAUDE.md あり（約1,000字） では入力トークン合計 31,816（既定比 +1,040）。",
+    "MCPサーバー 1個のみ接続（claude mcp serve） では入力トークン合計 28,384（既定比 -2,392）。"
+  ]
+}

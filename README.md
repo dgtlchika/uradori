@@ -8,14 +8,15 @@ AIツールについて語られる「主張」（トークンを食う／キャ
 
 > **uradori** is a small toolkit for fact-checking claims about AI tools
 > (token usage, cache efficiency, latency). Each harness re-runs the same
-> task under two conditions and emits a styled comparison report (HTML/PNG).
+> task under several conditions and emits a styled comparison report (HTML/PNG).
+> Past runs can be compared with `uradori.py diff <old.json> <new.json>`.
 > Numbers are measured, never embellished; anything unmeasured is labeled as such.
 
 ## 測定モジュール（ハーネス）
 
 | ハーネス | 測るもの | 状態 |
 |---|---|---|
-| `claude-code-tokens` | Claude Code の起動条件別（既定 / `--tools ""`）の入力トークン・コスト | 実測対応（CLIを実行） |
+| `claude-code-tokens` | Claude Code の起動条件別（既定 / `--tools ""` / CLAUDE.md あり / MCPサーバー1個接続）の入力トークン・コスト | 実測対応（CLIを実行） |
 | `agy-compare` | Antigravity の Orchestrator vs Neon単体 の入力トークン・無キャッシュ割合・時間 | 実測対応（Mac 側ランナー経由）＋実測サンプル同梱 |
 
 ## 実測スナップショット
@@ -41,6 +42,9 @@ python3 uradori.py run agy-live
 
 # 既存の測定JSONからレポートだけ作り直す
 python3 uradori.py report results/claude_code_tokens_20261201.json
+
+# 2回の測定を比べて、条件ごとの増減レポートを出す
+python3 uradori.py diff results/claude_code_tokens_20261201.json results/claude_code_tokens_latest.json
 ```
 
 出力は `results/` に出ます（測定JSON／レポートHTML／レポートPNG／中間PDF）。
